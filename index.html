@@ -574,8 +574,8 @@
             <div class="row controls">
                 <strong id="count"></strong>
                 <div class="row">
-                    <button id="minus" aria-label="Letzte Kombination entfernen">&minus;</button>
-                    <button id="add" aria-label="Kombination hinzufügen">+</button>
+                    <button id="minus" aria-label="Letzte Reihe entfernen">&minus;</button>
+                    <button id="add" aria-label="Reihe hinzufügen">+</button>
                 </div>
             </div>
             <div id="reels"></div>
@@ -618,7 +618,7 @@
                 <circle cx="10" cy="10" r="7"/>
                 <path d="m15 15 6 6"/>
             </svg>
-            <input id="query" type="search" aria-label="Kombination suchen" placeholder="Trennen mit ;" autocomplete="off" spellcheck="false">
+            <input id="query" type="search" aria-label="Ergebnis suchen" placeholder="Trennen mit ;" autocomplete="off" spellcheck="false">
         </div>
         <div id="log"></div>
         <button id="more">Mehr anzeigen</button>
@@ -643,7 +643,7 @@
                     Wiederholungen erlauben
                 </label>
                 <div class="row">
-                    <button id="remove" type="button">Kombination entfernen</button>
+                    <button id="remove" type="button">Ergebnis entfernen</button>
                     <button id="save">Speichern</button>
                 </div>
             </form>
@@ -1125,7 +1125,7 @@ function fillStrip(strip, index, value, extraRows = 0) {
 
 function createReel([min, max, , chosen], index) {
     const reel = byId('reelTemplate').content.firstElementChild.cloneNode(true);
-    const label = 'Kombination ' + (index + 1);
+    const label = 'Ergebnis ' + (index + 1);
     const edit = reel.querySelector('.edit');
     const caption = edit.querySelector('span');
     if (chosen === false) {
@@ -1183,7 +1183,7 @@ function renderReels() {
     const count = state.r.length;
     byId('minus').disabled = count === 1;
     byId('add').disabled = count >= MAX_REELS;
-    byId('count').textContent = count + (count === 1 ? ' Kombination' : ' Kombinationen');
+    byId('count').textContent = count + (count === 1 ? ' Ergebnis' : ' Ergebnisse');
     byId('unique').checked = state.r.every(range => !range[2]);
     byId('unique').indeterminate = !allOnce(state) && state.r.some(range => range[2]);
     const pool = poolFor(state);
@@ -1270,7 +1270,7 @@ async function update(mutate, animate = false) {
 function openEditor(index) {
     const [min, max, once] = state.r[index];
     editing = { index, signature: JSON.stringify(state.r) };
-    byId('title').textContent = 'Kombination ' + (index + 1);
+    byId('title').textContent = 'Ergebnis ' + (index + 1);
     byId('lo').value = min ?? '';
     byId('hi').min = min ?? 0;
     byId('hi').value = max ?? '';
