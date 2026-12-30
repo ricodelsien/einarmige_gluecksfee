@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Nico Siedler">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f3f7f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Glücksfee">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+    <link rel="manifest" href="./gluecksfee.webmanifest">
+    <title>Einarmige Glücksfee</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color: #143937;
+            background: #f3f7f6;
+            font: 16px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+        }
+
+        body {
+            margin: 0;
+            -webkit-text-size-adjust: 100%;
+            padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+                     env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+        }
+
+        main {
+            width: min(100%,520px);
+            margin: auto;
+            padding: clamp(20px,5vh,52px) clamp(10px,4vw,20px) 40px;
+        }
+
+        header,.row,label,button,.line {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        header {
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        h1,h2 {
+            margin: 0;
+            letter-spacing: -.04em;
+        }
+
+        h1 {
+            font-size: clamp(23px,7vw,32px);
+            text-align: center;
+            font-weight: 760;
+        }
+
+        h2 {
+            font-size: 19px;
+        }
+
+        button,input {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 650;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 10px;
+            touch-action: manipulation;
+            transition: background .16s,transform .16s;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(.97);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #ee9b4a;
+            outline-offset: -3px;
+        }
+
+        button:disabled {
+            opacity: .42;
+            cursor: default;
+        }
+
+        .row,.line {
+            justify-content: space-between;
+        }
+
+        #machine {
+            background: linear-gradient(140deg,#125853,#093735);
+            border-radius: 26px;
+            padding: clamp(10px,3vw,16px);
+            box-shadow: 0 10px 24px #093f3a18;
+        }
+
+        .controls {
+            margin: 0 2px 12px;
+            color: white;
+        }
+
+        .controls strong {
+            padding-left: 6px;
+            font-weight: 600;
+            letter-spacing: -.015em;
+        }
+
+        .controls button {
+            width: 44px;
+            font-size: 24px;
+            line-height: 1;
+            font-weight: 500;
+            border-radius: 14px;
+            background: #ffffff21;
+        }
+
+        .controls button:disabled {
+            color: #a1b3b0;
+            background: #ffffff0d;
+            opacity: .67;
+        }
+
+        #reels {
+            display: flex;
+            gap: clamp(4px,1.4vw,8px);
+        }
+
+        .reel {
+            min-width: 0;
+            flex: 1;
+            container-type: inline-size;
+            display: flex;
+            flex-direction: column;
+            border-radius: 14px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .window {
+            height: 184px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(#e9f1ef,white 27%,#f2fcf9 27%,#f2fcf9 73%,white 73%,#e9f1ef);
+        }
+
+        .window:after {
+            content: "";
+            position: absolute;
+            inset: 50px 0;
+            border-block: 1px solid #b5dcd3;
+            box-shadow: 0 -84px #f4f8f7b8,0 84px #f4f8f7b8;
+        }
+
+        .strip {
+            position: absolute;
+            top: -34px;
+            width: 100%;
+        }
+
+        .strip div {
+            height: 84px;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+            font-weight: 730;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.045em;
+        }
+
+        .edit {
+            width: 100%;
+            font-size: 14px;
+            padding: 3px 1px;
+            flex-wrap: wrap;
+            gap: 3px;
+            flex: 1;
+            color: #35605d;
+        }
+
+        .edit i {
+            width: 13px;
+            height: 13px;
+            background: currentColor;
+            clip-path: polygon(0 100%,6% 73%,65% 14%,86% 35%,27% 94%,0 100%,6% 73%,65% 14%,75% 5%,81% 0,100% 19%,95% 25%,75% 5%,65% 14%,6% 73%);
+        }
+
+
+        .hold {
+            width: 100%;
+            padding: 0 5px 6px;
+            font-size: 14px;
+        }
+
+        .hold span {
+            width: 100%;
+            background: #e8f2f0;
+            color: #155a53;
+            padding: 9px 0;
+            border-radius: 10px;
+        }
+
+        .hold[aria-pressed=true] span {
+            background: #ffbf88;
+            color: #492508;
+        }
+
+        .reel:has(.hold[aria-pressed=true]) .window {
+            background: #fff0df;
+        }
+
+        .reel:has(.hold[aria-pressed=true]) .window:after {
+            border-color: #ffb774;
+        }
+
+        @container (max-width:92px) {
+            .edit i {
+                display: none;
+            }
+
+            .edit,.hold {
+                font-size: 13px;
+            }
+
+            .hold {
+                padding-inline: 3px;
+            }
+
+        }
+
+        @container (max-width:60px) {
+            .edit,.hold {
+                font-size: 12px;
+            }
+
+            .hold {
+                padding-inline: 2px;
+            }
+
+            .edit span {
+                font-size: 12px;
+            }
+
+        }
+
+        #spin {
+            background: #ffbc83;
+            color: #43270f;
+            border-radius: 15px;
+            width: 100%;
+            margin-top: 13px;
+            font-size: 19px;
+            min-height: 55px;
+            letter-spacing: -.02em;
+        }
+
+        label {
+            min-height: 46px;
+            font-weight: 550;
+        }
+
+        main>label {
+            margin: 12px 4px 10px;
+            justify-content: space-between;
+            flex-direction: row-reverse;
+        }
+
+        input[type=checkbox] {
+            width: 22px;
+            height: 22px;
+            accent-color: #12655d;
+            margin: 0;
+        }
+
+        /* Echtes Kontrollfeld für Tastatur und VoiceOver, separate Schaltergrafik. */
+        main > label { position: relative; min-height: 48px; }
+        #unique {
+            position: absolute;
+            right: 0;
+            z-index: 1;
+            width: 48px;
+            height: 44px;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        #unique:focus-visible + .track { outline: 3px solid #ee9b4a; }
+        .track {
+            pointer-events: none;
+            flex: none;
+            width: 48px;
+            height: 28px;
+            background: #bfcdca;
+            border-radius: 20px;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        #unique:checked + .track {
+            background: #147467;
+        }
+
+        .track:before {
+            display: block;
+            content: "";
+            background: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            box-shadow: 0 1px 3px #0002;
+            transition: transform .16s;
+        }
+
+        #unique:checked + .track:before {
+            transform: translateX(20px);
+        }
+
+        #status,small {
+            font-size: 14px;
+            color: #516c65;
+        }
+
+        #status:not(:empty) {
+            margin: 0 4px 14px;
+        }
+
+        .history {
+            border-top: 1px solid #d5e2df;
+            padding: 10px 4px 5px;
+        }
+
+        .line {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf2f1;
+            background: white;
+        }
+
+        .line:first-child {
+            border-radius: 14px 14px 0 0;
+        }
+
+        .line:last-child {
+            border-radius: 0 0 14px 14px;
+        }
+
+        .line:only-child {
+            border-radius: 14px;
+        }
+
+        .line strong {
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .line small {
+            white-space: nowrap;
+        }
+
+        #log>small {
+            padding: 4px;
+        }
+
+        #clear,#remove {
+            color: #a0402a;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        dialog {
+            border: none;
+            border-radius: 22px;
+            padding: 20px;
+            width: min(94%,390px);
+            color: inherit;
+        }
+
+        dialog::backdrop {
+            background: #082c2866;
+        }
+
+        input[type=number] {
+            width: 100%;
+            border: 1px solid #aebfb7;
+            border-radius: 10px;
+            padding: 12px;
+            background: #f8faf9;
+            font-size: 16px;
+        }
+
+        form .row label {
+            display: block;
+            width: 48%;
+            font-size: 14px;
+        }
+
+        form .row {
+            margin: 10px 0;
+        }
+
+        #save {
+            flex: 1;
+            background: #12655d;
+            color: white;
+            border-radius: 12px;
+        }
+
+        #warning {
+            color: #922e19;
+        }
+
+        svg {
+            flex: none;
+        }
+
+        #more {
+            margin: auto;
+        }
+
+        #deletePanel {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        #deletePanel p {
+            margin: 0 0 10px;
+            font-weight: 600;
+        }
+
+        #deletePanel button {
+            width: 100%;
+            border-radius: 11px;
+        }
+
+        #deletePanel button[hidden] {
+            display: none;
+        }
+
+        #deleteCurrent {
+            background: #a03729;
+            color: white;
+        }
+
+        #deleteAll {
+            color: #a03729;
+            margin-top: 6px;
+            background: #fff0eb;
+        }
+
+        #keep {
+            margin-top: 5px;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid #d5e2df;
+            background: white;
+            border-radius: 13px;
+            padding: 0 12px;
+            color: #52746f;
+            margin: 0 0 10px;
+        }
+
+        .search:focus-within {
+            border-color: #147467;
+            box-shadow: 0 0 0 2px #14746719;
+        }
+
+        #query {
+            font-size: 16px;
+            flex: 1;
+            min-width: 0;
+            height: 44px;
+            background: transparent;
+            border: 0;
+            outline: none;
+            color: #143937;
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 12px;
+            color: #57716e;
+        }
+        #unique:indeterminate + .track { background: #52746f; }
+        #unique:indeterminate + .track:before { transform: translateX(10px); }
+        button, #query { -webkit-appearance: none; appearance: none; }
+        button { touch-action: manipulation; }
+        #query { min-width: 0; border-radius: 0; }
+        dialog { max-height: 85vh; max-height: 85dvh; overflow-y: auto; }
+        .edit span { overflow-wrap: anywhere; }
+        @supports not (width: 1cqi) {
+            .edit i { display: none; }
+            .edit, .hold { font-size: 12px; padding-inline: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Einarmige Glücksfee</h1>
+        </header>
+        <section id="machine">
+            <div class="row controls">
+                <strong id="count"></strong>
+                <div class="row">
+                    <button id="minus" aria-label="Letzte Kombination entfernen">&minus;</button>
+                    <button id="add" aria-label="Kombination hinzufügen">+</button>
+                </div>
+            </div>
+            <div id="reels"></div>
+            <button id="spin">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-10 12 12)"/>
+                    <path stroke-linecap="round" stroke-width="3" d="M7 9h0M12 12h0M17 15h0"/>
+                </svg>
+                Drehen
+            </button>
+        </section>
+        <label>
+            <input id="unique" type="checkbox">
+            <span class="track" aria-hidden="true"></span>
+            <span id="caption">Keine Zahlen mehrfach</span>
+        </label>
+        <div id="status" role="status"></div>
+        <div id="warning" role="alert"></div>
+        <div class="row history">
+            <h2 id="heading">Verlauf</h2>
+            <button type="button" id="clear" aria-controls="deletePanel" aria-expanded="false">Löschen</button>
+        </div>
+        <section id="deletePanel" hidden aria-labelledby="deleteQuestion">
+            <p id="deleteQuestion">Verlauf löschen und Zahlen freigeben?</p>
+            <button type="button" id="deleteCurrent">Verlauf löschen</button>
+            <button type="button" id="deleteAll" hidden>Alle Verläufe löschen</button>
+            <button type="button" id="keep">Abbrechen</button>
+        </section>
+        <div class="search">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="10" cy="10" r="7"/>
+                <path d="m15 15 6 6"/>
+            </svg>
+            <input id="query" type="search" aria-label="Kombination suchen" placeholder="Trennen mit ;" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="log"></div>
+        <button id="more">Mehr anzeigen</button>
+        <dialog id="modal" aria-labelledby="title">
+            <form id="form">
+                <div class="row">
+                    <h2 id="title"></h2>
+                    <button type="button" id="cancel" aria-label="Schließen">✕</button>
+                </div>
+                <div class="row">
+                    <label>
+                        Von
+                        <input id="lo" type="number" inputmode="numeric" min="0" max="99999" required>
+                    </label>
+                    <label>
+                        Bis
+                        <input id="hi" type="number" inputmode="numeric" min="0" max="99999" required>
+                    </label>
+                </div>
+                <label id="single">
+                    <input type="checkbox" id="once">
+                    Jede Zahl nur einmal
+                </label>
+                <div class="row">
+                    <button id="remove" type="button">Kombination entfernen</button>
+                    <button id="save">Speichern</button>
+                </div>
+            </form>
+        </dialog>
+        <footer>© 2026 Nico Siedler</footer>
+    </main>
+    <template id="reelTemplate">
+        <div class="reel">
+            <div class="window" aria-hidden="true">
+                <div class="strip"></div>
+            </div>
+            <button class="edit">
+                <span></span>
+                <i aria-hidden="true"></i>
+            </button>
+            <button class="hold">
+                <span></span>
+            </button>
+        </div>
+    </template>
+    <script>
+"use strict";
+
+// Datenmodell. Das kompakte Speicherformat der ersten Version bleibt lesbar.
+// r: [Untergrenze, Obergrenze, einmalig, Bereich gewählt], v: Zahlen einer Ziehung, t: Zeit in ms.
+const STORAGE_KEY = "maschenglueck_v1";
+const MAX_REELS = 5;
+const PAGE_SIZE = 10;
+const ROLL_ROWS = 12;
+
+function initialState() {
+    return { r: [[1, 18, true, false], [1, 49, true, false]], logs: {}, held: [] };
+}
+
+function validRange(range) {
+    if (!Array.isArray(range)) return false;
+    const [min, max] = range;
+    return Number.isInteger(min) && Number.isInteger(max)
+        && min >= 0 && min <= max && max <= 99999;
+}
+
+function historyKey(state) {
+    return state.r.map(([min, max]) => min + "-" + max).join("/");
+}
+
+function historyFor(state) {
+    return state.logs[historyKey(state)] ?? [];
+}
+
+function lastValues(state) {
+    const entries = historyFor(state);
+    return entries[entries.length - 1]?.v;
+}
+
+function validDraw(draw, ranges) {
+    return Number.isSafeInteger(draw?.t) && draw.t >= 0 && draw.t <= 8640000000000000
+        && Array.isArray(draw.v) && draw.v.length === ranges.length
+        && draw.v.every((value, index) => {
+            const [min, max] = ranges[index];
+            return Number.isInteger(value) && value >= min && value <= max;
+        });
+}
+
+// Beschädigte Einträge einzeln verwerfen. Ein defekter Bereich darf die
+// gespeicherten Ziehungen aller anderen Bereiche nicht unbrauchbar machen.
+function restore(raw) {
+    const state = initialState();
+    if (raw === null) return state;
+    let saved;
+    try {
+        saved = JSON.parse(raw);
+    } catch {
+        return state;
+    }
+    if (!saved || typeof saved !== "object") return state;
+    const validConfig = Array.isArray(saved.r) && saved.r.length && saved.r.every(validRange);
+    if (validConfig) {
+        state.r = saved.r.slice(0, MAX_REELS).map(([min, max, once, chosen]) =>
+            [min, max, once === true, chosen !== false]);
+    }
+    // Alten Kombinationsschalter einmalig übernehmen, individuelle Regeln behalten.
+    if (validConfig && saved.unique === true && !state.r.some(range => range[2])) {
+        setAllOnce(state, true);
+    }
+    for (const [key, entries] of Object.entries(saved.logs ?? {})) {
+        if (!Array.isArray(entries) || !/^\d{1,5}-\d{1,5}(\/\d{1,5}-\d{1,5})*$/.test(key)) continue;
+        const ranges = key.split("/").map(pair => pair.split("-").map(Number));
+        if (!ranges.every(validRange)) continue;
+        state.logs[key] = entries.filter(entry => validDraw(entry, ranges));
+    }
+    if (validConfig && saved.r.length <= MAX_REELS && historyFor(state).length) {
+        state.held = state.r.map((_, index) => saved.held?.[index] === true);
+    }
+    return state;
+}
+
+function changeRanges(state, ranges) {
+    if (!ranges.length || ranges.length > MAX_REELS || !ranges.every(validRange)) return false;
+    const oldKey = historyKey(state);
+    state.r = ranges;
+    if (historyKey(state) !== oldKey) state.held = [];
+    return true;
+}
+
+function allOnce(state) {
+    return state.r.every(range => range[2]);
+}
+
+function setAllOnce(state, enabled) {
+    state.r = state.r.map(([min, max, , chosen]) => [min, max, enabled, chosen !== false]);
+    return true;
+}
+
+function filterHistory(entries, query) {
+    const terms = query.trim().split(";").map(term => term.trim());
+    if (terms.length === 1 && !terms[0]) return entries;
+    return entries.filter(({ v: values }) => {
+        if (terms.length === 1) return values.some(value => String(value) === terms[0]);
+        return terms.length <= values.length
+            && terms.every((term, index) => !term || term === String(values[index]));
+    });
+}
+
+// Zahlenraum als gemischtes Stellenwertsystem. Jede Kombination hat einen
+// eindeutigen Index. Auch bei fünf großen Bereichen bleibt BigInt exakt.
+function poolFor(state) {
+    const entries = historyFor(state);
+    const last = entries[entries.length - 1]?.v;
+    const columns = state.r.map(([min, max, once], index) => {
+        if (last && state.held[index]) {
+            return { min: last[index], size: 1, fixed: true, used: [] };
+        }
+        const used = once
+            ? [...new Set(entries.map(draw => draw.v[index]))].sort((a, b) => a - b)
+            : [];
+        return { min, size: max - min + 1 - used.length, fixed: false, used };
+    });
+    const blocked = columns.findIndex(column => !column.size);
+    if (blocked >= 0) return { count: 0n, message: 'Kombination ' + (blocked + 1) + ' ist ausgeschöpft.' };
+    if (columns.every(column => column.fixed)) {
+        return { count: 0n, message: 'Zum Drehen eine Kombination lösen.' };
+    }
+
+    const total = columns.reduce((product, column) => product * BigInt(column.size), 1n);
+    return { columns, count: total, message: '' };
+}
+
+// Werte außerhalb der Grenze erneut ziehen, damit jeder Index gleich wahrscheinlich ist.
+function randomBelow(bound) {
+    if (bound === 1n) return 0n;
+    const bits = (bound - 1n).toString(2).length;
+    const words = new Uint32Array(Math.ceil(bits / 32));
+    const mask = (1n << BigInt(bits)) - 1n;
+    let value;
+    do {
+        crypto.getRandomValues(words);
+        value = words.reduce((sum, word) => (sum << 32n) + BigInt(word), 0n) & mask;
+    } while (value >= bound);
+    return value;
+}
+
+function pick(pool, random = randomBelow) {
+    if (!pool.count) return null;
+    let rank = random(pool.count);
+    const values = [];
+    for (const { min, size, used } of [...pool.columns].reverse()) {
+        let value = min + Number(rank % BigInt(size));
+        rank /= BigInt(size);
+        for (const previous of used) {
+            if (previous > value) break;
+            value++;
+        }
+        values.unshift(value);
+    }
+    return values;
+}
+
+function drawNext(state) {
+    const values = pick(poolFor(state));
+    if (!values) return false;
+    const entries = state.logs[historyKey(state)] ??= [];
+    entries.push({ v: values, t: Date.now() });
+    // Bei direktem Drehen die tatsächlich verwendeten Standardbereiche anzeigen.
+    for (const range of state.r) range[3] = true;
+    return true;
+}
+
+// Speicherzugriff. Erst im exklusiven Abschnitt neu einlesen und ziehen.
+// Die Animation läuft außerhalb der Sperre. Ohne Web Locks bleibt das
+// erneute Einlesen aktiv, gleichzeitige Schreibzugriffe sind dann möglich.
+function createStore(browser, warn) {
+    let temporary = null;
+    let cachedRaw;
+    let cachedState;
+    function read() {
+        if (temporary) return temporary;
+        try {
+            const raw = browser.localStorage.getItem(STORAGE_KEY);
+            if (raw !== cachedRaw) {
+                cachedState = restore(raw);
+                cachedRaw = raw;
+            }
+            return cachedState;
+        } catch {
+            temporary = cachedState ?? initialState();
+            warn();
+            return temporary;
+        }
+    }
+
+    function update(mutate) {
+        function commit() {
+            const state = read();
+            if (!mutate(state)) return false;
+            if (!temporary) {
+                try {
+                    const raw = JSON.stringify(state);
+                    browser.localStorage.setItem(STORAGE_KEY, raw);
+                    cachedRaw = raw;
+                } catch {
+                    temporary = state;
+                    warn();
+                }
+            }
+            return true;
+        }
+        const locks = browser.navigator.locks;
+        return locks ? locks.request(STORAGE_KEY, commit) : commit();
+    }
+    return { read, update };
+}
+
+// Oberfläche
+const byId = id => document.getElementById(id);
+const store = createStore(window, () => {
+    byId('warning').textContent = 'Speichern nicht möglich. Änderungen gelten nur bis zum Schließen.';
+});
+const dateFormat = new Intl.DateTimeFormat('de-DE', {
+    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+});
+let state = store.read();
+let visibleRows = PAGE_SIZE;
+let busy = false;
+let editing = null;
+let displayedKey = '';
+let displayedValues = [];
+let displayedRanges = '';
+
+function renderHistory() {
+    const query = byId('query').value;
+    const matches = filterHistory(historyFor(state), query);
+    byId('heading').textContent = 'Verlauf · ' + matches.length.toLocaleString('de-DE');
+    byId('more').style.display = matches.length > visibleRows ? 'flex' : 'none';
+    const log = byId('log');
+    log.replaceChildren();
+    if (!matches.length) {
+        const empty = document.createElement('small');
+        empty.textContent = query.trim() ? 'Keine Treffer' : 'Noch keine Ziehung';
+        log.append(empty);
+        return;
+    }
+    for (const draw of matches.slice(-visibleRows).reverse()) {
+        const row = document.createElement('div');
+        row.className = 'line';
+        const numbers = document.createElement('strong');
+        numbers.textContent = draw.v.join(' · ');
+        const time = document.createElement('small');
+        time.textContent = dateFormat.format(draw.t);
+        row.append(numbers, time);
+        log.append(row);
+    }
+}
+
+function fillStrip(strip, index, value, extraRows = 0) {
+    const [min, max] = state.r[index];
+    const size = max - min + 1;
+    strip.replaceChildren();
+    for (let row = 0; row < extraRows + 3; row++) {
+        const cell = document.createElement('div');
+        const offset = value - min + row - 1 - extraRows;
+        cell.textContent = value == null
+            ? (row === 1 ? '–' : '')
+            : String(min + ((offset % size) + size) % size);
+        const digits = Math.max(2, cell.textContent.length);
+        cell.style.fontSize = CSS.supports('width', '1cqi')
+            ? 'min(64px, ' + (145 / digits) + 'cqi)'
+            : Math.min(64, strip.clientWidth * 1.45 / digits) + 'px';
+        strip.append(cell);
+    }
+}
+
+function createReel([min, max, , chosen], index) {
+    const reel = byId('reelTemplate').content.firstElementChild.cloneNode(true);
+    const label = 'Kombination ' + (index + 1);
+    const edit = reel.querySelector('.edit');
+    const caption = edit.querySelector('span');
+    if (chosen === false) {
+        caption.textContent = 'Zahl wählen';
+        edit.setAttribute('aria-label', label + ', Zahl wählen');
+        edit.querySelector('i').hidden = true;
+    } else {
+        edit.setAttribute('aria-label', label + ' bearbeiten, ' + min + ' bis ' + max);
+        caption.append(String(min), document.createElement('wbr'), '–',
+            document.createElement('wbr'), String(max));
+    }
+    edit.onclick = () => openEditor(index);
+    const hold = reel.querySelector('.hold');
+    hold.setAttribute('aria-label', label + ' halten');
+    hold.onclick = () => {
+        const expected = lastValues(state)[index];
+        update(current => {
+            if (expected == null || lastValues(current)[index] !== expected) return false;
+            current.held[index] = !current.held[index];
+            return true;
+        });
+    };
+    return reel;
+}
+
+function drawSettings(state) {
+    return JSON.stringify(state.r.map(([min, max, once]) => [min, max, once]));
+}
+
+function renderReels() {
+    const container = byId('reels');
+    const signature = JSON.stringify(state.r);
+    if (signature !== displayedRanges) {
+        container.replaceChildren(...state.r.map(createReel));
+        displayedRanges = signature;
+        displayedValues = [];
+    }
+    const last = lastValues(state);
+    state.r.forEach((range, index) => {
+        const reel = container.children[index];
+        const value = last?.[index] ?? null;
+        if (displayedValues[index] !== value) {
+            fillStrip(reel.querySelector('.strip'), index, value);
+            displayedValues[index] = value;
+        }
+        const held = Boolean(state.held[index]);
+        const hold = reel.querySelector('.hold');
+        hold.disabled = !last;
+        hold.setAttribute('aria-pressed', String(held));
+        hold.querySelector('span').textContent = held ? 'Lösen' : 'Halten';
+    });
+    const count = state.r.length;
+    byId('minus').disabled = count === 1;
+    byId('add').disabled = count >= MAX_REELS;
+    byId('count').textContent = count + (count === 1 ? ' Kombination' : ' Kombinationen');
+    byId('unique').checked = allOnce(state);
+    byId('unique').indeterminate = !allOnce(state) && state.r.some(range => range[2]);
+    const pool = poolFor(state);
+    byId('spin').disabled = !pool.count;
+    byId('status').textContent = pool.message;
+    byId('status').setAttribute('aria-label', [last?.join(', '), pool.message].filter(Boolean).join('. '));
+}
+
+function closeDelete() {
+    byId('deletePanel').hidden = true;
+    byId('clear').setAttribute('aria-expanded', 'false');
+}
+
+function refresh() {
+    const latest = store.read();
+    const key = historyKey(latest);
+    if (displayedKey !== key) {
+        byId('query').value = '';
+        visibleRows = PAGE_SIZE;
+        displayedKey = key;
+    }
+    if (editing && editing.signature !== JSON.stringify(latest.r)) byId('modal').close();
+    state = latest;
+    closeDelete();
+    renderReels();
+    renderHistory();
+    byId('clear').disabled = !Object.values(state.logs).some(entries => entries.length);
+}
+
+async function animateDraw() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const last = lastValues(state);
+    const strips = document.querySelectorAll('.strip');
+    await Promise.all([...strips].map(async (strip, index) => {
+        if (state.held[index] || !strip.animate) return;
+        fillStrip(strip, index, last[index], ROLL_ROWS);
+        const distance = strip.firstElementChild.offsetHeight * ROLL_ROWS;
+        const animation = strip.animate(
+            [{ transform: 'translateY(0)' }, { transform: 'translateY(-' + distance + 'px)' }],
+            { duration: 570 + index * 150, easing: 'cubic-bezier(.15,.55,.18,1)', fill: 'forwards' }
+        );
+        try {
+            await animation.finished;
+        } finally {
+            animation.cancel();
+            fillStrip(strip, index, last[index]);
+            displayedValues[index] = last[index];
+        }
+    }));
+}
+
+// Änderungen an einer inzwischen anderen Konfiguration nicht blind übernehmen.
+async function update(mutate, animate = false) {
+    if (busy) return;
+    const signature = drawSettings(state);
+    busy = true;
+    closeDelete();
+    byId('machine').inert = true;
+    byId('unique').disabled = byId('clear').disabled = true;
+    try {
+        const changed = await store.update(current =>
+            drawSettings(current) === signature && mutate(current)
+        );
+        if (changed && animate) {
+            state = store.read();
+            visibleRows = PAGE_SIZE;
+            if (drawSettings(state) === signature && historyFor(state).length) await animateDraw();
+        }
+        return changed;
+    } catch (error) {
+        console.error(error);
+        byId('warning').textContent = 'Bitte den aktuellen Stand prüfen und die Seite neu laden.';
+    } finally {
+        busy = false;
+        byId('machine').inert = false;
+        byId('unique').disabled = false;
+        refresh();
+    }
+}
+
+function openEditor(index) {
+    const [min, max, once] = state.r[index];
+    editing = { index, signature: JSON.stringify(state.r) };
+    byId('title').textContent = 'Kombination ' + (index + 1);
+    byId('lo').value = min;
+    byId('hi').min = min;
+    byId('hi').value = max;
+    byId('once').checked = once;
+    byId('remove').style.visibility = state.r.length > 1 ? 'visible' : 'hidden';
+    byId('single').style.display = state.r.length > 1 ? 'flex' : 'none';
+    byId('modal').showModal();
+}
+
+function saveEditor(remove) {
+    const ranges = state.r.slice();
+    if (remove) ranges.splice(editing.index, 1);
+    else ranges[editing.index] = [byId('lo').valueAsNumber, byId('hi').valueAsNumber, byId('once').checked, true];
+    byId('modal').close();
+    update(current => changeRanges(current, ranges));
+}
+
+function toggleDelete() {
+    if (!byId('deletePanel').hidden) return closeDelete();
+    const other = Object.entries(state.logs).some(([key, entries]) =>
+        key !== historyKey(state) && entries.length
+    );
+    const hasCurrent = historyFor(state).length > 0;
+    byId('deleteCurrent').hidden = !hasCurrent;
+    byId('deleteCurrent').textContent = other ? 'Gesamten aktuellen Verlauf löschen' : 'Gesamten Verlauf löschen';
+    byId('deleteAll').hidden = !other;
+    byId('deleteQuestion').textContent = hasCurrent
+        ? 'Verlauf löschen und Zahlen freigeben?' : 'Gespeicherte Verläufe anderer Bereiche löschen?';
+    byId('deletePanel').hidden = false;
+    byId('clear').setAttribute('aria-expanded', 'true');
+}
+
+async function deleteLogs(all) {
+    if (byId('deletePanel').hidden) return;
+    const expected = JSON.stringify(all ? state.logs : historyFor(state));
+    const deleted = await update(current => {
+        if (JSON.stringify(all ? current.logs : historyFor(current)) !== expected) return false;
+        if (all) current.logs = {};
+        else delete current.logs[historyKey(current)];
+        current.held = [];
+        visibleRows = PAGE_SIZE;
+        byId('query').value = '';
+        return true;
+    });
+    if (deleted) byId('status').textContent = all ? 'Alle Verläufe gelöscht.' : 'Verlauf gelöscht.';
+}
+
+// Ereignisse
+byId('spin').onclick = () => update(drawNext, true);
+byId('add').onclick = () => update(current => changeRanges(current, [...current.r, [1, 10, allOnce(current), false]]));
+byId('minus').onclick = () => update(current => changeRanges(current, current.r.slice(0, -1)));
+byId('unique').onchange = event => {
+    const enabled = event.target.checked;
+    update(current => setAllOnce(current, enabled));
+};
+byId('lo').oninput = event => { byId('hi').min = event.target.value || 0; };
+byId('cancel').onclick = () => byId('modal').close();
+byId('modal').onclose = () => { editing = null; };
+byId('form').onsubmit = event => {
+    event.preventDefault();
+    saveEditor(false);
+};
+byId('remove').onclick = () => saveEditor(true);
+byId('query').oninput = () => {
+    visibleRows = PAGE_SIZE;
+    closeDelete();
+    renderHistory();
+};
+byId('more').onclick = () => {
+    visibleRows += 30;
+    renderHistory();
+};
+byId('clear').onclick = toggleDelete;
+byId('keep').onclick = closeDelete;
+byId('deleteCurrent').onclick = () => deleteLogs(false);
+byId('deleteAll').onclick = () => deleteLogs(true);
+if (!CSS.supports('width', '1cqi')) {
+    window.addEventListener('resize', () => {
+        if (busy) return;
+        displayedValues = [];
+        renderReels();
+    });
+}
+window.addEventListener('storage', event => {
+    if (!busy && (event.key === STORAGE_KEY || event.key === null)) refresh();
+});
+window.addEventListener('pageshow', () => { if (!busy) refresh(); });
+refresh();
+    </script>
+</body>
+</html>
