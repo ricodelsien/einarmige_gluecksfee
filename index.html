@@ -38,7 +38,7 @@
             padding: clamp(20px,5vh,52px) clamp(10px,4vw,20px) 40px;
         }
 
-        header,.row,label,button,.line {
+        header,.row,label,button {
             display: flex;
             align-items: center;
             gap: 9px;
@@ -95,7 +95,7 @@
             cursor: default;
         }
 
-        .row,.line {
+        .row {
             justify-content: space-between;
         }
 
@@ -286,7 +286,7 @@
 
         /* Echtes Kontrollfeld für Tastatur und VoiceOver, separate Schaltergrafik. */
         main > label { position: relative; min-height: 48px; }
-        #unique {
+        :is(#unique, #pairs) {
             position: absolute;
             right: 0;
             z-index: 1;
@@ -296,7 +296,7 @@
             cursor: pointer;
         }
 
-        #unique:focus-visible + .track { outline: 3px solid #ee9b4a; }
+        :is(#unique, #pairs):focus-visible + .track { outline: 3px solid #ee9b4a; }
         .track {
             pointer-events: none;
             flex: none;
@@ -308,7 +308,7 @@
             padding: 3px;
         }
 
-        #unique:checked + .track {
+        :is(#unique, #pairs):checked + .track {
             background: #147467;
         }
 
@@ -323,7 +323,7 @@
             transition: transform .16s;
         }
 
-        #unique:checked + .track:before {
+        :is(#unique, #pairs):checked + .track:before {
             transform: translateX(20px);
         }
 
@@ -341,44 +341,50 @@
             padding: 10px 4px 5px;
         }
 
-        .line {
-            flex-wrap: wrap;
-            row-gap: 4px;
-            padding: 14px 12px;
-            border-bottom: 1px solid #edf2f1;
-            background: white;
-        }
-
-        .line:first-child {
-            border-radius: 14px 14px 0 0;
-        }
-
-        .line:last-child {
-            border-radius: 0 0 14px 14px;
-        }
-
-        .line:only-child {
+        #log table {
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 0;
+            border: 1px solid #dfeae7;
             border-radius: 14px;
-        }
-
-        .line strong {
-            display: grid;
-            grid-template-columns: var(--draw-columns);
-            column-gap: 1.15em;
-            text-align: right;
+            overflow: hidden;
+            background: white;
             font-variant-numeric: tabular-nums;
-            white-space: nowrap;
         }
 
-        .line > small { margin-left: auto; }
-        .line .source { margin-top: 4px; }
-        #log.wide .line strong { column-gap: .65em; }
-        @media (max-width: 380px) {
-            #log.wide .line strong { font-size: 13px; column-gap: .45em; }
+        #log th, #log td {
+            text-align: center;
+            white-space: nowrap;
+            padding: 0 2px;
+            height: 45px;
+            font-weight: 650;
         }
 
-        .line small {
-            white-space: nowrap;
+        #log th {
+            height: 34px;
+            font-size: 13px;
+            color: #295e58;
+            background: #e4f0ed;
+        }
+
+        #log td { border-top: 1px solid #e4eeeb; font-size: 17px; }
+        #log tr:nth-child(even) td { background: #f8fbfa; }
+        #log td + td { border-left: 1px solid #e4eeeb; }
+        #log .stamp { width: 43%; text-align: right; padding-right: 13px; }
+        #log td.stamp { font-size: 13px; font-weight: 450; color: #476660; }
+        #log .clock { margin-left: 8px; }
+        #log .compact .stamp { width: 82px; padding-right: 8px; }
+        #log .compact .clock { display: block; margin: 0; }
+        #log .compact td.stamp { font-size: 12px; }
+        #log .compact th { font-size: 12px; }
+        #log .compact td.value { font-size: 15px; }
+        #log .compact td.long { font-size: 12px; }
+        #log .missing { color: #96aaa6; font-weight: 400; }
+        @media (max-width: 370px) {
+            #log .stamp { width: 84px; padding-right: 8px; }
+            #log .clock { display: block; margin: 0; }
+            #log .compact .stamp { width: 68px; padding-right: 5px; }
+            #log .compact td.long { font-size: 11px; }
         }
 
         #log>small {
@@ -511,8 +517,8 @@
             font-size: 12px;
             color: #57716e;
         }
-        #unique:indeterminate + .track { background: #52746f; }
-        #unique:indeterminate + .track:before { transform: translateX(10px); }
+        :is(#unique, #pairs):indeterminate + .track { background: #52746f; }
+        :is(#unique, #pairs):indeterminate + .track:before { transform: translateX(10px); }
         button, #query { -webkit-appearance: none; appearance: none; }
         button { touch-action: manipulation; }
         #query { min-width: 0; border-radius: 0; }
@@ -551,9 +557,6 @@
         .history h2 { margin-right: auto; }
         #export { font-size: 14px; color: #12655d; padding: 0 6px; }
         #scope { font-size: 14px; color: #42635f; margin: 0 4px 10px; overflow-wrap: anywhere; }
-        .line small { text-align: right; }
-        .line .source { display: block; white-space: normal; text-align: left; font-size: 12px; }
-        .line > div { min-width: 0; overflow-wrap: anywhere; }
         #choices button { width: 100%; justify-content: space-between; text-align: left;
             border-radius: 12px; padding: 9px 11px; line-height: 1.35; }
         #choices button[aria-pressed=true] { background: #e0eeeb; color: #125853; }
@@ -561,6 +564,11 @@
         #choices small { font-weight: normal; }
         #choices span { overflow-wrap: anywhere; }
         #choices button + button { margin-top: 3px; }
+        #pairOption { margin-top: 0; }
+        #pairOption[hidden] { display: none; }
+        #repeatOption { margin-bottom: 0; }
+        #repeatOption.locked { opacity: .58; }
+        #repeatOption.locked input { cursor: default; }
     </style>
 </head>
 <body>
@@ -574,8 +582,8 @@
             <div class="row controls">
                 <strong id="count"></strong>
                 <div class="row">
-                    <button id="minus" aria-label="Letzte Reihe entfernen">&minus;</button>
-                    <button id="add" aria-label="Reihe hinzufügen">+</button>
+                    <button id="minus" aria-label="Letzte Kombination entfernen">&minus;</button>
+                    <button id="add" aria-label="Kombination hinzufügen">+</button>
                 </div>
             </div>
             <div id="reels"></div>
@@ -587,16 +595,21 @@
                 Drehen
             </button>
         </section>
-        <label>
+        <label id="repeatOption">
             <input id="unique" type="checkbox">
             <span class="track" aria-hidden="true"></span>
             <span id="caption">Wiederholungen erlauben</span>
+        </label>
+        <label id="pairOption" hidden>
+            <input id="pairs" type="checkbox">
+            <span class="track" aria-hidden="true"></span>
+            <span>Jede Kombination nur einmal</span>
         </label>
         <div id="status" role="status"></div>
         <div id="warning" role="alert"></div>
         <div class="row history">
             <h2><button id="historyButton" aria-haspopup="dialog" aria-controls="archive"><span id="heading">Verlauf</span></button></h2>
-            <button id="export" aria-label="Als CSV exportieren">Export</button>
+            <button id="export" aria-label="Als CSV exportieren">CSV-Export</button>
             <button type="button" id="clear" aria-controls="deletePanel" aria-expanded="false">Löschen</button>
         </div>
         <div id="scope" hidden></div>
@@ -618,7 +631,7 @@
                 <circle cx="10" cy="10" r="7"/>
                 <path d="m15 15 6 6"/>
             </svg>
-            <input id="query" type="search" aria-label="Ergebnis suchen" placeholder="Trennen mit ;" autocomplete="off" spellcheck="false">
+            <input id="query" type="search" aria-label="Kombination suchen" placeholder="Trennen mit ;" autocomplete="off" spellcheck="false">
         </div>
         <div id="log"></div>
         <button id="more">Mehr anzeigen</button>
@@ -643,7 +656,7 @@
                     Wiederholungen erlauben
                 </label>
                 <div class="row">
-                    <button id="remove" type="button">Ergebnis entfernen</button>
+                    <button id="remove" type="button">Kombination entfernen</button>
                     <button id="save">Speichern</button>
                 </div>
             </form>
@@ -655,7 +668,7 @@
             </div>
             <p>Das Glück muss dringend herausgefordert werden, aber es fehlen Würfel, Zettel und Co.</p>
             <p><strong>Willkommen im Neuland!</strong></p>
-            <p></p>Hier zähle ich für Dich mit. Ob eine einzelne Zufallszahl oder bis zu fünf auf einmal – Du hast die Wahl.</p>
+            <p>Hier zähle ich für Dich mit. Ob eine einzelne Zufallszahl oder bis zu fünf auf einmal – Du hast die Wahl.</p>
             <p>Viel Spaß und viel Glück!</p>
             <p><strong>Nico</strong></p>
         </dialog>
@@ -713,7 +726,7 @@ function validSlot(range) {
 }
 
 function initialState() {
-    return { r: [emptyRange(), emptyRange()], logs: {}, held: [] };
+    return { r: [emptyRange(), emptyRange()], logs: {}, held: [], uniqueCombinations: false };
 }
 
 function validRange(range) {
@@ -757,6 +770,7 @@ function restore(raw) {
         return state;
     }
     if (!saved || typeof saved !== "object") return state;
+    state.uniqueCombinations = saved.uniqueCombinations === true;
     const validConfig = Array.isArray(saved.r) && saved.r.length && saved.r.every(validSlot);
     if (validConfig) {
         state.r = saved.r.slice(0, MAX_REELS).map(([min, max, once, chosen]) =>
@@ -796,13 +810,32 @@ function setAllOnce(state, enabled) {
 }
 
 function filterHistory(entries, query) {
-    const terms = query.trim().split(";").map(term => term.trim());
+    const terms = query.trim().split(/[;:]/).map(term => term.trim());
     if (terms.length === 1 && !terms[0]) return entries;
     return entries.filter(({ v: values }) => {
         if (terms.length === 1) return values.some(value => String(value) === terms[0]);
         return terms.length <= values.length
             && terms.every((term, index) => !term || term === String(values[index]));
     });
+}
+
+function combinationsOnly(state) {
+    return state.uniqueCombinations && state.r.length > 1;
+}
+
+// Jede mögliche Zahlenfolge bekommt einen Index, beginnend bei 0.
+// Eine gehaltene Spalte hat nur einen zulässigen Wert und damit die Basis 1.
+function excludedRanks(entries, columns) {
+    const ranks = new Set();
+    for (const { v: values } of entries) {
+        if (columns.some((column, i) => column.fixed && values[i] !== column.min)) continue;
+        let rank = 0n;
+        for (const [i, column] of columns.entries()) {
+            rank = rank * BigInt(column.size) + BigInt(values[i] - column.min);
+        }
+        ranks.add(rank);
+    }
+    return [...ranks].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 }
 
 // Zahlenraum als gemischtes Stellenwertsystem. Jede Kombination hat einen
@@ -815,7 +848,7 @@ function poolFor(state) {
         if (last && state.held[index]) {
             return { min: last[index], size: 1, fixed: true, used: [] };
         }
-        const used = once
+        const used = once && !combinationsOnly(state)
             ? [...new Set(entries.map(draw => draw.v[index]))].sort((a, b) => a - b)
             : [];
         return { min, size: max - min + 1 - used.length, fixed: false, used };
@@ -827,7 +860,12 @@ function poolFor(state) {
     }
 
     const total = columns.reduce((product, column) => product * BigInt(column.size), 1n);
-    return { columns, count: total, message: '' };
+    const excluded = combinationsOnly(state) ? excludedRanks(entries, columns) : [];
+    const count = total - BigInt(excluded.length);
+    const exhausted = columns.some(column => column.fixed)
+        ? 'Keine weitere Kombination möglich. Gehaltene Spalte lösen.'
+        : 'Alle Kombinationen wurden gezogen.';
+    return { columns, count, excluded, message: count ? '' : exhausted };
 }
 
 // Werte außerhalb der Grenze erneut ziehen, damit jeder Index gleich wahrscheinlich ist.
@@ -847,6 +885,11 @@ function randomBelow(bound) {
 function pick(pool, random = randomBelow) {
     if (!pool.count) return null;
     let rank = random(pool.count);
+    // Den zufälligen Platz in der Restliste in den ursprünglichen Index übersetzen.
+    for (const used of pool.excluded) {
+        if (used > rank) break;
+        rank++;
+    }
     const values = [];
     for (const { min, size, used } of [...pool.columns].reverse()) {
         let value = min + Number(rank % BigInt(size));
@@ -899,13 +942,18 @@ function localDateTime(timestamp) {
         + [pad(date.getHours()), pad(date.getMinutes()), pad(date.getSeconds())].join(':');
 }
 
-function exportCSV(rows) {
+// Ansicht und CSV verwenden dieselben Zahlenspalten und dieselbe Sortierung.
+function numberHeaders(rows) {
     const width = rows.reduce((max, row) => Math.max(max, row.v.length), 0);
-    const headers = Array.from({ length: width }, (_, index) => 'Spalte ' + (index + 1));
-    const lines = [['Datum und Uhrzeit', 'Bereiche', ...headers]];
-    for (const row of rows) {
-        lines.push([localDateTime(row.t), rangeLabel(row.key), ...row.v,
-            ...Array(width - row.v.length).fill('')]);
+    return Array.from({ length: width }, (_, index) => 'Zahl ' + (index + 1));
+}
+
+function exportCSV(rows) {
+    const headers = numberHeaders(rows);
+    const lines = [[...headers, 'Datum', 'Uhrzeit']];
+    for (const row of [...rows].reverse()) {
+        const [date, time] = localDateTime(row.t).split(' ');
+        lines.push([...row.v, ...Array(headers.length - row.v.length).fill(''), date, time]);
     }
     return '\uFEFF' + lines.map(line => line.join(';')).join('\r\n') + '\r\n';
 }
@@ -1046,7 +1094,7 @@ function downloadHistory() {
     const file = new Blob([exportCSV(rows)], { type: 'text/csv;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
-    link.download = 'Gluecksfee-' + localDateTime(Date.now()).replace(/[^0-9]/g, '-') + '.csv';
+    link.download = 'Ziehungen-' + localDateTime(Date.now()).slice(0, 10) + '.csv';
     document.body.append(link);
     link.click();
     link.remove();
@@ -1059,7 +1107,6 @@ function renderHistory() {
     byId('export').disabled = !matches.length;
     byId('scope').hidden = !historyScope;
     byId('scope').textContent = historyScope?.label ?? '';
-    const showRanges = historyScope?.type !== 'range' && matches.some(draw => draw.key !== historyKey(state));
     byId('heading').textContent = 'Verlauf · ' + matches.length.toLocaleString('de-DE');
     byId('more').style.display = matches.length > visibleRows ? 'flex' : 'none';
     const log = byId('log');
@@ -1070,39 +1117,39 @@ function renderHistory() {
         log.append(empty);
         return;
     }
-    // Gleiche Spaltenbreiten für alle Treffer, auch beim Nachladen weiterer Zeilen.
-    const widths = [];
-    for (const draw of matches) {
-        draw.v.forEach((value, index) => {
-            widths[index] = Math.max(widths[index] ?? 2, String(value).length);
-        });
+    const headers = numberHeaders(matches);
+    const table = document.createElement('table');
+    table.setAttribute('aria-label', 'Ziehungen');
+    table.classList.toggle('compact', headers.length >= 3);
+    const header = table.createTHead().insertRow();
+    for (const label of [...headers, 'Zeitpunkt']) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = label;
+        header.append(th);
     }
-    log.style.setProperty('--draw-columns', widths.map(width => width + 'ch').join(' '));
-    log.classList.toggle('wide', widths.reduce((sum, width) => sum + width, 0) > 16);
+    header.lastElementChild.className = 'stamp';
+    const body = table.createTBody();
     for (const draw of matches.slice(-visibleRows).reverse()) {
-        const row = document.createElement('div');
+        const row = body.insertRow();
         row.className = 'line';
-        const numbers = document.createElement('strong');
-        numbers.setAttribute('role', 'group');
-        numbers.setAttribute('aria-label', draw.v.join(', '));
-        for (const value of draw.v) {
-            const cell = document.createElement('span');
-            cell.textContent = value;
-            numbers.append(cell);
-        }
-        const time = document.createElement('small');
-        time.textContent = dateFormat.format(draw.t);
-        const result = document.createElement('div');
-        result.append(numbers);
-        if (showRanges) {
-            const source = document.createElement('small');
-            source.className = 'source';
-            source.textContent = rangeLabel(draw.key);
-            result.append(source);
-        }
-        row.append(result, time);
-        log.append(row);
+        row.title = rangeLabel(draw.key);
+        headers.forEach((_, index) => {
+            const cell = row.insertCell();
+            const value = draw.v[index];
+            cell.textContent = value == null ? '–' : String(value);
+            cell.className = value == null ? 'missing' : 'value';
+            if (value >= 10000) cell.classList.add('long');
+        });
+        const stamp = row.insertCell();
+        stamp.className = 'stamp';
+        const [date, time] = localDateTime(draw.t).split(' ');
+        const clock = document.createElement('span');
+        clock.className = 'clock';
+        clock.textContent = time.slice(0, 5);
+        stamp.append(date.slice(0, 6) + date.slice(-2), clock);
     }
+    log.append(table);
 }
 
 function fillStrip(strip, index, value, extraRows = 0) {
@@ -1125,7 +1172,7 @@ function fillStrip(strip, index, value, extraRows = 0) {
 
 function createReel([min, max, , chosen], index) {
     const reel = byId('reelTemplate').content.firstElementChild.cloneNode(true);
-    const label = 'Ergebnis ' + (index + 1);
+    const label = 'Kombination ' + (index + 1);
     const edit = reel.querySelector('.edit');
     const caption = edit.querySelector('span');
     if (chosen === false) {
@@ -1152,7 +1199,7 @@ function createReel([min, max, , chosen], index) {
 }
 
 function drawSettings(state) {
-    return JSON.stringify(state.r.map(([min, max, once]) => [min, max, once]));
+    return JSON.stringify([state.uniqueCombinations, state.r.map(([min, max, once]) => [min, max, once])]);
 }
 
 function renderReels() {
@@ -1183,9 +1230,16 @@ function renderReels() {
     const count = state.r.length;
     byId('minus').disabled = count === 1;
     byId('add').disabled = count >= MAX_REELS;
-    byId('count').textContent = count + (count === 1 ? ' Ergebnis' : ' Ergebnisse');
-    byId('unique').checked = state.r.every(range => !range[2]);
-    byId('unique').indeterminate = !allOnce(state) && state.r.some(range => range[2]);
+    byId('count').textContent = count + (count === 1 ? ' Kombination' : ' Kombinationen');
+    const pairs = combinationsOnly(state);
+    byId('pairOption').hidden = count === 1;
+    byId('pairs').checked = pairs;
+    byId('pairs').disabled = busy;
+    byId('unique').disabled = busy || pairs;
+    byId('repeatOption').classList.toggle('locked', pairs);
+    byId('caption').textContent = pairs ? 'Einzelzahlen dürfen sich wiederholen' : 'Wiederholungen erlauben';
+    byId('unique').checked = pairs || state.r.every(range => !range[2]);
+    byId('unique').indeterminate = !pairs && !allOnce(state) && state.r.some(range => range[2]);
     const pool = poolFor(state);
     byId('spin').disabled = !pool.count;
     byId('status').textContent = pool.message;
@@ -1206,7 +1260,7 @@ function refresh() {
         historyScope = null;
         displayedKey = key;
     }
-    if (editing && editing.signature !== JSON.stringify(latest.r)) byId('modal').close();
+    if (editing && editing.signature !== drawSettings(latest)) byId('modal').close();
     state = latest;
     if (historyScope && !historyRows(state, historyScope).length) historyScope = null;
     if (byId('archive').open) showArchive();
@@ -1245,7 +1299,7 @@ async function update(mutate, animate = false) {
     busy = true;
     closeDelete();
     byId('machine').inert = true;
-    byId('unique').disabled = byId('clear').disabled = true;
+    byId('pairs').disabled = byId('unique').disabled = byId('clear').disabled = true;
     try {
         const changed = await store.update(current =>
             drawSettings(current) === signature && mutate(current)
@@ -1269,14 +1323,14 @@ async function update(mutate, animate = false) {
 
 function openEditor(index) {
     const [min, max, once] = state.r[index];
-    editing = { index, signature: JSON.stringify(state.r) };
-    byId('title').textContent = 'Ergebnis ' + (index + 1);
+    editing = { index, signature: drawSettings(state) };
+    byId('title').textContent = 'Kombination ' + (index + 1);
     byId('lo').value = min ?? '';
     byId('hi').min = min ?? 0;
     byId('hi').value = max ?? '';
     byId('once').checked = !once;
     byId('remove').style.visibility = state.r.length > 1 ? 'visible' : 'hidden';
-    byId('single').style.display = state.r.length > 1 ? 'flex' : 'none';
+    byId('single').style.display = state.r.length > 1 && !combinationsOnly(state) ? 'flex' : 'none';
     byId('modal').showModal();
 }
 
@@ -1337,9 +1391,9 @@ function showInstallHelp() {
     if (location.protocol === 'file:') {
         steps = ['Öffne die hochgeladene App über ihre HTTPS-Adresse.', 'Tippe dort auf „Als App speichern“.'];
     } else if (appleMobile) {
-        steps = ['Tippe in Deinem Browser an der Adressleiste auf „Teilen“. Fehlt das Symbol, öffne zuerst das Seitenmenü.',
+        steps = ['Tippe in Safari an der Adressleiste auf „Teilen“. Fehlt das Symbol, öffne zuerst das Seitenmenü.',
             'Wähle „Zu Home-Bildschirm hinzufügen“.',
-            'Aktiviere ggf. „Als Web-App öffnen“, falls angezeigt, und tippe auf „Hinzufügen“.'];
+            'Aktiviere „Als Web-App öffnen“, falls angezeigt, und tippe auf „Hinzufügen“.'];
     } else if (/Android/.test(navigator.userAgent)) {
         steps = ['Öffne das Browsermenü ⋮.', 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“ und bestätige.'];
     } else {
@@ -1397,6 +1451,13 @@ byId('spin').onclick = () => update(current => {
 }, true);
 byId('add').onclick = () => update(current => changeRanges(current, [...current.r, emptyRange(allOnce(current))]));
 byId('minus').onclick = () => update(current => changeRanges(current, current.r.slice(0, -1)));
+byId('pairs').onchange = event => {
+    const enabled = event.target.checked;
+    update(current => {
+        current.uniqueCombinations = enabled;
+        return true;
+    });
+};
 byId('unique').onchange = event => {
     const allowRepeats = event.target.checked;
     update(current => setAllOnce(current, !allowRepeats));
