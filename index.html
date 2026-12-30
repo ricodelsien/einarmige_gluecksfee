@@ -650,12 +650,12 @@
         </dialog>
         <dialog class="note" id="about" aria-labelledby="aboutTitle">
             <div class="row">
-                <h2 id="aboutTitle">Sie kennen das:</h2>
+                <h2 id="aboutTitle">Man kennt das:</h2>
                 <button class="close" aria-label="Schließen">×</button>
             </div>
-            <p>Sie müssen dringend Ihr Glück herausfordern, aber Ihnen fehlen Würfel, Zettel und Co.?</p>
+            <p>Das Glück muss dringend herausgefordert werden, aber es fehlen Würfel, Zettel und Co.</p>
             <p><strong>Willkommen im Neuland!</strong></p>
-            <p></p>Hier zähle ich für Sie mit. Ob eine einzelne Zufallszahl oder bis zu fünf auf einmal – Sie haben die Wahl.</p>
+            <p></p>Hier zähle ich für Dich mit. Ob eine einzelne Zufallszahl oder bis zu fünf auf einmal – Du hast die Wahl.</p>
             <p>Viel Spaß und viel Glück!</p>
             <p><strong>Nico</strong></p>
         </dialog>
@@ -1337,9 +1337,9 @@ function showInstallHelp() {
     if (location.protocol === 'file:') {
         steps = ['Öffne die hochgeladene App über ihre HTTPS-Adresse.', 'Tippe dort auf „Als App speichern“.'];
     } else if (appleMobile) {
-        steps = ['Tippe in Safari an der Adressleiste auf „Teilen“. Fehlt das Symbol, öffne zuerst das Seitenmenü.',
+        steps = ['Tippe in Deinem Browser an der Adressleiste auf „Teilen“. Fehlt das Symbol, öffne zuerst das Seitenmenü.',
             'Wähle „Zu Home-Bildschirm hinzufügen“.',
-            'Aktiviere „Als Web-App öffnen“, falls angezeigt, und tippe auf „Hinzufügen“.'];
+            'Aktiviere ggf. „Als Web-App öffnen“, falls angezeigt, und tippe auf „Hinzufügen“.'];
     } else if (/Android/.test(navigator.userAgent)) {
         steps = ['Öffne das Browsermenü ⋮.', 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“ und bestätige.'];
     } else {
